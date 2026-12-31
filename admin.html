@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Post announcements</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:1.25rem;color:#0f1a3d;background:#fff}label{display:block;margin-top:1rem;font-weight:700}input,textarea{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;border:1px solid #c8cede;border-radius:.6rem}button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.75rem 1.4rem;margin-top:1.25rem;background:#0f1a3d;color:#fff}li{margin:.4rem 0}li button{margin:0 0 0 .5rem;padding:.2rem .8rem}</style></head><body>
+<h1>Post announcements</h1><p>1. Add each announcement. 2. Download the file. 3. On GitHub, replace <b>announcements.js</b> with it.</p>
+<label>Title<input id="t"></label><label>Date and time of the programme<input id="w" placeholder="Sunday 10 January, 9:00 am"></label>
+<label>Details<textarea id="d" rows="4"></textarea></label><label>Picture (optional)<input id="p" type="file" accept="image/*"></label>
+<label>Remove from the site after<input id="u" type="date"></label>
+<button id="add">Add announcement</button><p id="m" role="status"></p><h2>In the file</h2><ul id="l"></ul><button id="dl">Download announcements.js</button>
+<p><a href="index.html">Back to the website</a></p>
+<script src="announcements.js"></script>
+<script>
+var items=(window.ANNOUNCEMENTS||[]).slice(),img="",$=function(i){return document.getElementById(i)};
+function list(){$("l").textContent="";items.forEach(function(a,n){var li=document.createElement("li"),x=document.createElement("button");li.textContent=a.title;x.textContent="Remove";x.onclick=function(){items.splice(n,1);list()};li.appendChild(x);$("l").appendChild(li)})}
+$("p").onchange=function(){img="";var f=this.files[0];if(!f)return;var i=new Image();i.onload=function(){var k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.8);$("m").textContent="Picture ready."};i.onerror=function(){$("m").textContent="That picture could not be read. Try a JPG or PNG."};i.src=URL.createObjectURL(f)};
+$("add").onclick=function(){var t=$("t").value.trim();if(!t){$("m").textContent="Please enter a title.";return}items.unshift({title:t,when:$("w").value,details:$("d").value,image:img,until:$("u").value});["t","w","d","p","u"].forEach(function(i){$(i).value=""});img="";$("m").textContent="Added. Download the file when you are done.";list()};
+$("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["window.ANNOUNCEMENTS="+JSON.stringify(items)+";"],{type:"text/javascript"}));a.download="announcements.js";a.click()};
+list();
+</script></body></html>
